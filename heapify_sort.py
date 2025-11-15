@@ -26,7 +26,7 @@ def heapify(nums, heap_size, root_index):
         nums[root_index], nums[largest] = nums[largest], nums[root_index]
         heapify(nums, heap_size, largest)
 
-def heap_sort(nums):  
+def heap_sort_visualisation(nums):  
     n = len(nums)
 
     for i in range(n, -1, -1):
@@ -40,9 +40,22 @@ def heap_sort(nums):
         yield nums.copy()
 
     yield "finish"
+
+def heap_sort(nums):
+    nums = list(nums)
+    n = len(nums)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(nums, n, i)
+    for i in range(n - 1, 0, -1):
+        nums[i], nums[0] = nums[0], nums[i]
+        heapify(nums, i, 0) 
+    return nums
+
 nums = [random.randint(1, 50) for _ in range(15)]
+nums1 = nums.copy()
 logging.info(f"Исходный массив: {nums}")
+visualize_sorting(heap_sort_visualisation, nums, title="Heap Sort")
 timeStarting = time.time()
-visualize_sorting(heap_sort, nums, title="Heap Sort")
+logging.info(f"Итоговый массив: {heap_sort(nums1)}")
 timeFinish = time.time()
-logging.info(f'Время выполнение всего кода: {timeFinish - timeStarting}')
+logging.info(f'Время выполнение только сортировки: {timeFinish - timeStarting}')

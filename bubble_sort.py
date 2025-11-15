@@ -11,7 +11,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-def bubble_sort(nums):
+def bubble_sort_visualisation(nums):
     nums = list(nums)
     swapped = True
     while swapped:
@@ -24,9 +24,25 @@ def bubble_sort(nums):
     yield nums.copy()
     yield "finish" 
 
+def bubble_sort(nums):
+    nums = list(nums)
+    n = len(nums)
+    for i in range(n):
+        swapped = False
+        for j in range(0, n - i - 1):
+            if nums[j] > nums[j + 1]:
+                nums[j], nums[j + 1] = nums[j + 1], nums[j]
+                swapped = True
+        if not swapped:
+            break
+    return nums
+
+
 nums = [random.randint(1, 50) for _ in range(15)]
+nums1 = nums[::]
 logging.info(f"Исходный массив: {nums}")
+visualize_sorting(bubble_sort_visualisation, nums, title="Bubble Sort")
 timeStarting = time.time()
-visualize_sorting(bubble_sort, nums, title="Bubble Sort")
-timeFinish = time.time()
-logging.info(f'Время выполнение всего кода: {timeFinish - timeStarting}')
+logging.info(f'Итоговый массив: {bubble_sort(nums1)}')
+timeFinish = time.time() 
+logging.info(f'Время выполнение только сортировки: {timeFinish - timeStarting}')

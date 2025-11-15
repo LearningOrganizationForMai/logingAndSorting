@@ -11,9 +11,9 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-def merge_sort_generator(arr):
-    arr = list(arr)
-    states = [arr.copy()] 
+def merge_sort_generator(nums):
+    nums = list(nums)
+    states = [nums.copy()] 
     def merge_sort_rec(a, start, end):
         if end - start <= 1:
             return a[start:end]
@@ -41,15 +41,38 @@ def merge_sort_generator(arr):
         a[start:end] = merged
         return merged
 
-    merge_sort_rec(arr, 0, len(arr))
+    merge_sort_rec(nums, 0, len(nums))
 
     for state in states:
         yield state
     yield "finish" 
 
+def merge_sort(nums):
+    if len(nums) <= 1:
+        return list(nums)
+    
+    mid = len(nums) // 2
+    left = merge_sort(nums[:mid])
+    right = merge_sort(nums[mid:])
+    
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+
 nums = [random.randint(1, 50) for _ in range(15)]
+nums1 = nums.copy()
 logging.info(f"Исходный массив: {nums}")
-timeStarting = time.time()
 visualize_sorting(merge_sort_generator, nums, title="Merge Sort")
+timeStarting = time.time()
+logging.info(f"Итоговый массив: {merge_sort(nums1)}")
 timeFinish = time.time()
-logging.info(f'Время выполнение всего кода: {timeFinish - timeStarting}')
+logging.info(f'Время выполнение только сортировки: {timeFinish - timeStarting}')

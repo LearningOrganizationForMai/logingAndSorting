@@ -11,21 +11,34 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-def selection_sort_generator(arr):
-    arr = list(arr)
-    n = len(arr)
+def selection_sort_generator(nums):
+    nums = list(nums)
+    n = len(nums)
     for i in range(n):
         lowest_value_index = i
         for j in range(i + 1, n):
-            if arr[j] < arr[lowest_value_index]:
+            if nums[j] < nums[lowest_value_index]:
                 lowest_value_index = j
-        arr[i], arr[lowest_value_index] = arr[lowest_value_index], arr[i]
-        yield arr.copy()
+        nums[i], nums[lowest_value_index] = nums[lowest_value_index], nums[i]
+        yield nums.copy()
     yield "finish"
 
+def selection_sort(nums):
+    nums = list(nums)
+    n = len(nums)
+    for i in range(n):
+        lowest_value_index = i
+        for j in range(i + 1, n):
+            if nums[j] < nums[lowest_value_index]:
+                lowest_value_index = j
+        nums[i], nums[lowest_value_index] = nums[lowest_value_index], nums[i]
+    return nums
+
 nums = [random.randint(1, 50) for _ in range(15)]
+nums1 = nums.copy()
 logging.info(f"Исходный массив: {nums}")
-timeStarting = time.time()
 visualize_sorting(selection_sort_generator, nums, title="Selection Sort")
+timeStarting = time.time()
+logging.info(f'Итоговый массив: {selection_sort(nums1)}')
 timeFinish = time.time()
-logging.info(f'Время выполнение всего кода: {timeFinish - timeStarting}')
+logging.info(f'Время выполнение только сортировки: {timeFinish - timeStarting}')

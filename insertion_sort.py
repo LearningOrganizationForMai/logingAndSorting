@@ -12,7 +12,7 @@ logging.basicConfig(
 )
 
 
-def insertion_sort(nums):  
+def insertion_sort_visualisation(nums):  
     for i in range(1, len(nums)):
         item_to_insert = nums[i]
         j = i - 1
@@ -24,9 +24,22 @@ def insertion_sort(nums):
         yield nums.copy()
     yield "finish"
 
+def insertion_sort(nums):
+    nums = list(nums)
+    for i in range(1, len(nums)):
+        item_to_insert = nums[i]
+        j = i - 1
+        while j >= 0 and nums[j] > item_to_insert:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = item_to_insert
+    return nums
+
 nums = [random.randint(1, 50) for _ in range(15)]
+nums1 = nums.copy()
 logging.info(f"Исходный массив: {nums}")
+visualize_sorting(insertion_sort_visualisation, nums, title="Insertion Sort")
 timeStarting = time.time()
-visualize_sorting(insertion_sort, nums, title="Insertion Sort")
+logging.info(f"Итоговый массив: {insertion_sort(nums1)}")
 timeFinish = time.time()
-logging.info(f'Время выполнение всего кода: {timeFinish - timeStarting}')
+logging.info(f'Время выполнение только сортировки: {timeFinish - timeStarting}')

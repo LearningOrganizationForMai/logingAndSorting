@@ -43,3 +43,4 @@ def visualize_sorting(sort_func, data, title="Sorting Visualization", interval=8
         save_count=5
     )
     plt.show()
+    
